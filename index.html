@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
     <meta name="apple-mobile-web-app-title" content="Workout Tracker">
     <meta name="theme-color" content="#050507">
     <title>My Workout Tracker</title>
@@ -39,8 +39,8 @@
             background-color: var(--bg);
             color: var(--text-main);
             padding: 20px;
-            padding-top: max(20px, calc(env(safe-area-inset-top) + 60px));
-            padding-bottom: calc(120px + env(safe-area-inset-bottom));
+            padding-top: 24px;
+            padding-bottom: 120px;
             line-height: 1.6;
             overflow-x: hidden;
             overflow-y: auto;
@@ -106,27 +106,20 @@
 
         /* Day selector tabs */
         .day-tabs {
-            display: flex;
-            gap: 6px;
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
             margin-bottom: 24px;
-            overflow-x: auto;
-            overflow-y: hidden;
-            padding-bottom: 8px;
-            padding-right: 8px;
-            scroll-behavior: smooth;
-            -webkit-overflow-scrolling: touch;
+            padding: 0;
         }
-        .day-tabs::-webkit-scrollbar { height: 4px; }
-        .day-tabs::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.1); border-radius: 2px; }
         
         .day-tab {
-            flex-shrink: 0;
-            padding: 10px 14px;
-            border-radius: 12px;
+            padding: 8px 6px;
+            border-radius: 10px;
             border: 1px solid var(--glass-border);
             background: rgba(0, 0, 0, 0.2);
             color: var(--text-dim);
-            font-size: 0.75rem;
+            font-size: 0.65rem;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.2s ease;
