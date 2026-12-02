@@ -39,7 +39,7 @@
             background-color: var(--bg);
             color: var(--text-main);
             padding: 20px;
-            padding-top: calc(20px + env(safe-area-inset-top));
+            padding-top: calc(env(safe-area-inset-top) + 20px);
             padding-bottom: calc(120px + env(safe-area-inset-bottom));
             line-height: 1.6;
             overflow-x: hidden;
@@ -110,24 +110,28 @@
             gap: 6px;
             margin-bottom: 24px;
             overflow-x: auto;
+            overflow-y: hidden;
             padding-bottom: 8px;
+            padding-right: 8px;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
         }
         .day-tabs::-webkit-scrollbar { height: 4px; }
         .day-tabs::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.1); border-radius: 2px; }
         
         .day-tab {
             flex-shrink: 0;
-            padding: 10px 16px;
+            padding: 10px 14px;
             border-radius: 12px;
             border: 1px solid var(--glass-border);
             background: rgba(0, 0, 0, 0.2);
             color: var(--text-dim);
-            font-size: 0.8rem;
+            font-size: 0.75rem;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.2s ease;
             white-space: nowrap;
-            min-height: 44px;
+            min-height: 40px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -921,9 +925,9 @@
 
         function getGreeting() {
             const h = new Date().getHours();
-            if (h < 12) return 'Good morning, Master Julian';
-            if (h < 18) return 'Good afternoon, Master Julian';
-            return 'Good evening, Master Julian';
+            if (h < 12) return 'Good morning, Daddy Julian';
+            if (h < 18) return 'Good afternoon, Daddy Julian';
+            return 'Good evening, Daddy Julian';
         }
 
         function getGreetingSubtitle() {
